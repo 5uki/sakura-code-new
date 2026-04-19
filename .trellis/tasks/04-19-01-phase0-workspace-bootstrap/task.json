@@ -1,0 +1,44 @@
+{
+  "id": "01-phase0-workspace-bootstrap",
+  "name": "01-phase0-workspace-bootstrap",
+  "title": "Phase 0 - Cargo Workspace Bootstrap",
+  "description": "Build the empty Cargo workspace skeleton per docs/13-implementation-plan.md Phase 0. No business logic, just: workspace Cargo.toml, all 30 crate stubs, sakura-proto invariant enums, xtask + CI + clippy/fmt/deny configs. Done when all green: cargo check / clippy -D warnings / fmt --check / test / xtask check-dag / xtask check-invariants / doc / xtask size --profile core (<= 15 MB).",
+  "status": "planning",
+  "dev_type": null,
+  "scope": null,
+  "priority": "P1",
+  "creator": "sukiria",
+  "assignee": "sukiria",
+  "createdAt": "2026-04-19",
+  "completedAt": null,
+  "branch": null,
+  "base_branch": "main",
+  "worktree_path": null,
+  "current_phase": 0,
+  "next_action": [
+    {
+      "phase": 1,
+      "action": "implement"
+    },
+    {
+      "phase": 2,
+      "action": "check"
+    },
+    {
+      "phase": 3,
+      "action": "finish"
+    },
+    {
+      "phase": 4,
+      "action": "create-pr"
+    }
+  ],
+  "commit": null,
+  "pr_url": null,
+  "subtasks": [],
+  "children": [],
+  "parent": null,
+  "relatedFiles": [],
+  "notes": "",
+  "meta": {}
+}

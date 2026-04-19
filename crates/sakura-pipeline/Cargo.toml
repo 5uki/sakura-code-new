@@ -1,0 +1,24 @@
+[package]
+name = "sakura-pipeline"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sakura-agent.workspace = true
+sakura-task.workspace = true
+sakura-worktree.workspace = true
+sakura-registry.workspace = true
+sakura-hook.workspace = true
+sakura-session.workspace = true
+sakura-proto.workspace = true
+sakura-util.workspace = true
+
+[features]
+default = []
+dispatch-compat = []

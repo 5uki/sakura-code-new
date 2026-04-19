@@ -1,0 +1,79 @@
+# ============================================================
+# 白名单模式 (Whitelist Mode)
+# 默认忽略所有文件,仅显式放行需要纳入版本控制的路径
+# ============================================================
+
+# ---- 1. 先忽略所有根目录条目 ----
+/*
+
+# ---- 2. 放行顶层目录 ----
+!/.agents/
+!/.cargo/
+!/.claude/
+!/.github/
+!/.trellis/
+!/crates/
+!/docs/
+!/tests/
+!/xtask/
+
+# ---- 3. 放行顶层文件 ----
+!/.gitignore
+!/AGENTS.md
+!/CLAUDE.md
+!/Cargo.toml
+!/Cargo.lock
+!/clippy.toml
+!/deny.toml
+!/rust-toolchain.toml
+!/rustfmt.toml
+
+# ============================================================
+# 目录内部的补充排除 (即使被白名单放行,下列仍强制忽略)
+# ============================================================
+
+# ---- Rust 构建产物 ----
+**/target/
+**/*.rs.bk
+Cargo.lock.bak
+
+# ---- 测试覆盖率 / 性能分析 ----
+*.profraw
+tarpaulin-report.html
+cobertura.xml
+lcov.info
+
+# ---- Python 虚拟环境 (.trellis/scripts) ----
+.venv/
+__pycache__/
+*.pyc
+
+# ---- Sakura 运行时状态 (per-project,非源码) ----
+.sakura/cache/
+.sakura/logs/
+.sakura/.current-task-ref
+
+# ---- 编辑器 / IDE ----
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- 本地密钥 / 环境变量 (严禁提交) ----
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ---- 发行产物 ----
+/dist/
+*.tar.gz
+*.zip
+*.sha256
+*.sig

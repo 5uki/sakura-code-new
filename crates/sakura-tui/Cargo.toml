@@ -1,0 +1,20 @@
+[package]
+name = "sakura-tui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sakura-sdk.workspace = true
+sakura-agent.workspace = true
+sakura-proto.workspace = true
+
+[features]
+default = []
+pipeline-panel = []
+syntect = []

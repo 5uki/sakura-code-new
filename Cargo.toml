@@ -1,0 +1,219 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/sakura-cli",
+    "crates/sakura-tui",
+    "crates/sakura-sdk",
+    "crates/sakura-pipeline",
+    "crates/sakura-agent",
+    "crates/sakura-provider",
+    "crates/sakura-provider-anthropic",
+    "crates/sakura-provider-openai",
+    "crates/sakura-provider-gemini",
+    "crates/sakura-provider-ollama",
+    "crates/sakura-provider-openrouter",
+    "crates/sakura-tool",
+    "crates/sakura-tools-fs",
+    "crates/sakura-tools-shell",
+    "crates/sakura-tools-web",
+    "crates/sakura-tools-agent",
+    "crates/sakura-tools-util",
+    "crates/sakura-permission",
+    "crates/sakura-context",
+    "crates/sakura-mcp",
+    "crates/sakura-plugin",
+    "crates/sakura-skill",
+    "crates/sakura-session",
+    "crates/sakura-hook",
+    "crates/sakura-sandbox",
+    "crates/sakura-config",
+    "crates/sakura-proto",
+    "crates/sakura-util",
+    "crates/sakura-test-harness",
+    "crates/sakura-worktree",
+    "crates/sakura-registry",
+    "crates/sakura-task",
+    "xtask",
+    "tests",
+]
+exclude = [
+    "crates-wasm/sakura-plugin-sdk",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT OR Apache-2.0"
+authors = ["Sakura Code contributors"]
+repository = "https://github.com/sakura-code/sakura"
+readme = "README.md"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "warn"
+rust_2024_compatibility = { level = "warn", priority = -1 }
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+needless_pass_by_value = "allow"
+doc_markdown = "allow"
+struct_excessive_bools = "allow"
+unused_async = "allow"
+
+
+[workspace.dependencies]
+# async runtime
+tokio = { version = "1.40", features = ["full"] }
+tokio-util = { version = "0.7", features = ["codec", "io"] }
+tokio-stream = "0.1"
+async-trait = "0.1"
+futures = "0.3"
+async-stream = "0.3"
+pin-project-lite = "0.2"
+
+# serde family
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+serde_yaml = "0.9"
+toml = "0.8"
+
+# error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# logging / observability
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json", "fmt"] }
+
+# HTTP / reqwest
+reqwest = { version = "0.12", default-features = false, features = ["stream", "json", "rustls-tls", "gzip"] }
+reqwest-eventsource = "0.6"
+
+# time
+chrono = { version = "0.4", features = ["serde"] }
+humantime = "2.1"
+humantime-serde = "1.1"
+
+# id generation
+uuid = { version = "1.10", features = ["v4", "serde"] }
+
+# TUI
+ratatui = "0.28"
+crossterm = "0.28"
+unicode-width = "0.2"
+unicode-segmentation = "1.12"
+similar = "2.6"
+
+# CLI
+clap = { version = "4.5", features = ["derive", "wrap_help", "env"] }
+clap_complete = "4.5"
+
+# database
+sqlx = { version = "0.8", default-features = false, features = ["sqlite", "runtime-tokio", "chrono", "uuid", "macros"] }
+
+# git
+git2 = { version = "0.19", default-features = false, features = ["vendored-libgit2"] }
+
+# general utilities
+regex = "1.10"
+once_cell = "1.20"
+notify = "6.1"
+tempfile = "3.12"
+sha2 = "0.10"
+secrecy = "0.10"
+handlebars = "6.0"
+bytes = "1.7"
+url = "2.5"
+dirs = "5.0"
+cargo_metadata = "0.18"
+
+# tests
+proptest = "1.5"
+insta = "1.40"
+mockall = "0.13"
+wiremock = "0.6"
+test-log = "0.2"
+
+# file locking
+fs2 = "0.4"
+
+# unix-specific
+libc = "0.2"
+nix = { version = "0.29", default-features = false, features = ["signal", "process"] }
+
+# oauth / keychain
+keyring = "3.0"
+
+# concurrent data structures
+arc-swap = "1.7"
+dashmap = "6.0"
+parking_lot = "0.12"
+
+# convenience traits
+typed-builder = "0.20"
+smallvec = "1.13"
+indexmap = "2.5"
+
+# local workspace crates
+sakura-proto = { path = "crates/sakura-proto" }
+sakura-util = { path = "crates/sakura-util" }
+sakura-config = { path = "crates/sakura-config" }
+sakura-session = { path = "crates/sakura-session" }
+sakura-provider = { path = "crates/sakura-provider" }
+sakura-provider-anthropic = { path = "crates/sakura-provider-anthropic" }
+sakura-provider-openai = { path = "crates/sakura-provider-openai" }
+sakura-provider-gemini = { path = "crates/sakura-provider-gemini" }
+sakura-provider-ollama = { path = "crates/sakura-provider-ollama" }
+sakura-provider-openrouter = { path = "crates/sakura-provider-openrouter" }
+sakura-tool = { path = "crates/sakura-tool" }
+sakura-tools-fs = { path = "crates/sakura-tools-fs" }
+sakura-tools-shell = { path = "crates/sakura-tools-shell" }
+sakura-tools-web = { path = "crates/sakura-tools-web" }
+sakura-tools-agent = { path = "crates/sakura-tools-agent" }
+sakura-tools-util = { path = "crates/sakura-tools-util" }
+sakura-permission = { path = "crates/sakura-permission" }
+sakura-context = { path = "crates/sakura-context" }
+sakura-mcp = { path = "crates/sakura-mcp" }
+sakura-plugin = { path = "crates/sakura-plugin" }
+sakura-skill = { path = "crates/sakura-skill" }
+sakura-hook = { path = "crates/sakura-hook" }
+sakura-sandbox = { path = "crates/sakura-sandbox" }
+sakura-agent = { path = "crates/sakura-agent" }
+sakura-pipeline = { path = "crates/sakura-pipeline" }
+sakura-worktree = { path = "crates/sakura-worktree" }
+sakura-registry = { path = "crates/sakura-registry" }
+sakura-task = { path = "crates/sakura-task" }
+sakura-tui = { path = "crates/sakura-tui" }
+sakura-sdk = { path = "crates/sakura-sdk" }
+sakura-test-harness = { path = "crates/sakura-test-harness" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+debug = false
+
+[profile.dist]
+inherits = "release"
+lto = "fat"
+debug = false
+incremental = false
+overflow-checks = false
+
+[profile.bench]
+inherits = "release"
+debug = 1
+
+[profile.dev]
+opt-level = 0
+debug = 2
+incremental = true
+
+[profile.dev.package."*"]
+opt-level = 2

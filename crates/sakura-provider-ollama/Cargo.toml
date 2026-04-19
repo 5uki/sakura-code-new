@@ -1,0 +1,15 @@
+[package]
+name = "sakura-provider-ollama"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sakura-provider.workspace = true
+sakura-proto.workspace = true
+sakura-util.workspace = true

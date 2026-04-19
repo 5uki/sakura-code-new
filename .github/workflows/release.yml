@@ -1,0 +1,22 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  # Phase 0 scaffold. Populated in Phase 11 with per-target dist builds
+  # (see docs/12 §10).
+  placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Release pipeline not yet wired
+        run: |
+          echo "Release workflow will ship artifacts starting Phase 11."
+          exit 0

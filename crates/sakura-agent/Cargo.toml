@@ -1,0 +1,27 @@
+[package]
+name = "sakura-agent"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sakura-provider.workspace = true
+sakura-tool.workspace = true
+sakura-permission.workspace = true
+sakura-context.workspace = true
+sakura-session.workspace = true
+sakura-hook.workspace = true
+sakura-skill.workspace = true
+sakura-proto.workspace = true
+sakura-util.workspace = true
+
+[features]
+default = []
+pipeline-hooks = []
+plugins = []
+mcp = []

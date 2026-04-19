@@ -1,0 +1,16 @@
+[package]
+name = "sakura-tool"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sakura-permission.workspace = true
+sakura-sandbox.workspace = true
+sakura-proto.workspace = true
+sakura-util.workspace = true

@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(codex --version)",
+      "Bash(cargo --version)",
+      "Bash(rustc --version)",
+      "Bash(python3 ./.trellis/scripts/task.py --help)",
+      "Bash(py --version)",
+      "Bash(py ./.trellis/scripts/task.py --help)",
+      "Bash(py *)",
+      "Bash(ls -la C:\\\\\\\\Users\\\\\\\\Administrator\\\\\\\\Documents\\\\\\\\GitHub\\\\\\\\sakura-code)",
+      "Bash(python3 *)",
+      "Bash(python ./.trellis/scripts/get_context.py)",
+      "Bash(cargo check *)",
+      "Bash(cargo fmt *)",
+      "Bash(cargo clippy *)",
+      "Bash(cargo test *)",
+      "Bash(RUSTDOCFLAGS=\"-D warnings\" cargo doc --no-deps --all-features --workspace)",
+      "Bash(cargo xtask *)"
+    ]
+  }
+}
